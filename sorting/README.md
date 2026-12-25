@@ -21,3 +21,10 @@ Sorter<Integer> sorter = new QuickSorter<>();
 SortMetrics metrics = sorter.sort(numbers);
 System.out.println(metrics);
 ```
+
+---
+
+- **Full Usage Guide & Sample Output:** [docs/SORTING.md](../docs/SORTING.md)
+- **API Reference:** [docs/API_REFERENCE.md](../docs/API_REFERENCE.md)
+- **Run Demo:** `java -cp bin IvanLibrary.demo.SortingDemo`
+- [Back to Home](../README.md)
