@@ -146,7 +146,10 @@ java -cp bin IvanLibrary.demo.LibraryDemo
 
 ---
 
-## Documentation
+## Reports & Documentation
 
 - **[API Reference](docs/API_REFERENCE.md)**: Complete contract and method overview across all packages.
 - Module Guides: [Linked List](docs/LINKED_LIST.md) | [Stack](docs/STACK.md) | [Queue](docs/QUEUE.md) | [Sorting](docs/SORTING.md) | [Tree](docs/TREE.md) | [Graph](docs/GRAPH.md)
+
+- **[Technical Report (PDF)](./Technical_Report.pdf)**: Full technical report, ADT architecture, complexity analysis, complete API documentation, and demo outputs.
+- **[MIMSE 2026 Report (PDF)](./Attendance_Report_MIMSE_2026.pdf)**: Attendance and participation report for MIMSE 2026.
