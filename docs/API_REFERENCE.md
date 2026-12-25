@@ -1,4 +1,3 @@
-[Home](../README.md) | [Linked List](LINKED_LIST.md) | [Stack](STACK.md) | [Queue](QUEUE.md) | [Sorting](SORTING.md) | [Tree](TREE.md) | [Graph](GRAPH.md) | **[API Reference]**
 
 ---
 
@@ -59,8 +58,10 @@ Complete reference for public interfaces, exceptions, concrete implementations, 
 - **`IvanLibrary.sorting`**: `BubbleSorter`, `SelectionSorter`, `InsertionSorter`, `ShellSorter`, `MergeSorter`, `QuickSorter`, `SortMetrics`.
 - **`IvanLibrary.tree`**: `BinarySearchTree<T>` (`isFull`, `isComplete`, `isPerfect`, `toPrettyString`), `BinaryTree<T>` (`Node<T>`, `insertLevelOrder`, `isFull`, `isComplete`, 4 traversals), `BinaryHeap<T>` (Min/Max heap, `buildFrom`).
 - **`IvanLibrary.graph`**:
-  - `WeightedGraph<T>`: core directed/undirected structure, `toAdjacencyMatrixString()`, `GraphADT` facade.
+  - `WeightedGraph<T>`: core directed/undirected structure, `addEdge(T, T)`, `getVertices()`, `getNeighbors(T)`, `dijkstraDistances(T)`, `toAdjacencyMatrixString()`, `GraphADT` facade.
   - `GraphTraversal`: `breadthFirstSearch`, `depthFirstSearch`, `depthFirstSearchRecursive`.
   - `ShortestPathSolver`: `dijkstraDistances`, `shortestDistance`, `shortestPath` (priority-queue Dijkstra with negative-weight guard).
   - `SpanningTreeSolver`: `prim` (priority-queue MST), `kruskal` (`MergeSorter` + Union-Find MST).
   - `GraphAnalyzer`: `hasCycle`, `countConnectedComponents`, `isConnected`, `topologicalSort` (Kahn), `topologicalSortDFS`.
+
+[Home](../README.md) | [Linked List](LINKED_LIST.md) | [Stack](STACK.md) | [Queue](QUEUE.md) | [Sorting](SORTING.md) | [Tree](TREE.md) | [Graph](GRAPH.md) | **[API Reference]** | [Technical Report](../Technical_Report.pdf)

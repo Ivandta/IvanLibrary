@@ -21,7 +21,7 @@ Developed as the Final Project for the **Data Structures & Algorithms** course a
    - `ExpressionConverter` uses `DynamicArrayStack` and `LinkedStack` for bracket matching, Shunting-Yard conversion, and postfix evaluation.
    - `BinarySearchTree` & `BinaryTree` use `CircularArrayQueue` for level-order traversal and completeness verification.
    - `IvanLibrary.graph` separates storage (`WeightedGraph`) from modular solvers (`GraphTraversal`, `ShortestPathSolver`, `SpanningTreeSolver`, `GraphAnalyzer`), reusing `CircularArrayQueue`, `DynamicArrayStack`, `MinPriorityQueue`, and `MergeSorter`.
-3. **Built-in Instrumentation & Verification**: Sorting algorithms return `SortMetrics`, and `IvanLibrary.test.TestRunner` runs an automated unit test suite plus sorting benchmark with zero external dependencies.
+3. **Built-in Instrumentation & Verification**: Sorting algorithms return `SortMetrics`, and `IvanLibrary.test.TestRunner` runs an automated **198-assertion** unit test suite across 13 suites plus an $n = 1{,}000$ sorting benchmark with zero external dependencies.
 
 ---
 
@@ -31,34 +31,38 @@ Developed as the Final Project for the **Data Structures & Algorithms** course a
 IvanLibrary/
 ├── .gitignore
 ├── README.md
-├── adt/                            # Abstract Data Type interfaces
+├── Attendance_Report_MIMSE_2026.pdf # MIMSE 2026 attendance & participation report
+├── Technical_Report.pdf             # Final Project technical report & API documentation
+├── adt/                             # Abstract Data Type interfaces
 │   ├── ListADT.java
 │   ├── StackADT.java
 │   ├── QueueADT.java
 │   ├── TreeADT.java
 │   ├── GraphADT.java
-│   └── Sorter.java
-├── exceptions/                     # Custom domain exceptions
+│   ├── Sorter.java
+│   └── README.md
+├── exceptions/                      # Custom domain exceptions
 │   ├── EmptyCollectionException.java
-│   └── ElementNotFoundException.java
-├── linkedlist/                     # Singly, Doubly & Circular Linked Lists
+│   ├── ElementNotFoundException.java
+│   └── README.md
+├── linkedlist/                      # Singly, Doubly & Circular Linked Lists
 │   ├── SinglyLinkedList.java
 │   ├── DoublyLinkedList.java
 │   ├── CircularLinkedList.java
 │   └── README.md
-├── stack/                          # Array/Linked Stacks & Expression Utility
+├── stack/                           # Array/Linked Stacks & Expression Utility
 │   ├── DynamicArrayStack.java
 │   ├── LinkedStack.java
 │   ├── ExpressionConverter.java
 │   └── README.md
-├── queue/                          # Circular, Linked, Doubly, Priority & Palindrome
+├── queue/                           # Circular, Linked, Doubly, Priority & Palindrome
 │   ├── CircularArrayQueue.java
 │   ├── LinkedQueue.java
 │   ├── DoublyLinkedQueue.java
 │   ├── MinPriorityQueue.java
 │   ├── PalindromeChecker.java
 │   └── README.md
-├── sorting/                        # 6 Generic Sorters + Metrics Instrumentation
+├── sorting/                         # 6 Generic Sorters + Metrics Instrumentation
 │   ├── SortMetrics.java
 │   ├── BubbleSorter.java
 │   ├── SelectionSorter.java
@@ -67,19 +71,19 @@ IvanLibrary/
 │   ├── MergeSorter.java
 │   ├── QuickSorter.java
 │   └── README.md
-├── tree/                           # BST, General BinaryTree & BinaryHeap
+├── tree/                            # BST, General BinaryTree & BinaryHeap
 │   ├── BinarySearchTree.java
 │   ├── BinaryTree.java
 │   ├── BinaryHeap.java
 │   └── README.md
-├── graph/                          # Modular Weighted Graph & Solvers
+├── graph/                           # Modular Weighted Graph & Solvers
 │   ├── WeightedGraph.java
 │   ├── GraphTraversal.java
 │   ├── ShortestPathSolver.java
 │   ├── SpanningTreeSolver.java
 │   ├── GraphAnalyzer.java
 │   └── README.md
-├── demo/                           # Standalone demo per module + all-in-one launcher
+├── demo/                            # Standalone demo per module + all-in-one launcher
 │   ├── LinkedListDemo.java
 │   ├── StackDemo.java
 │   ├── QueueDemo.java
@@ -88,10 +92,10 @@ IvanLibrary/
 │   ├── GraphDemo.java
 │   ├── LibraryDemo.java
 │   └── README.md
-├── test/                           # Automated unit tests & benchmark runner
+├── test/                            # Automated unit tests & benchmark runner
 │   ├── TestRunner.java
 │   └── README.md
-└── docs/                           # Per-module usage guides & API reference
+└── docs/                            # Per-module usage guides & API reference
     ├── API_REFERENCE.md
     ├── LINKED_LIST.md
     ├── STACK.md
@@ -120,19 +124,27 @@ IvanLibrary/
 
 ### 1. Compile All Sources
 
-Run from inside the `IvanLibrary/` repository root:
+Run from inside the repository root:
 
 ```bash
 javac -d bin exceptions/*.java adt/*.java linkedlist/*.java stack/*.java queue/*.java sorting/*.java tree/*.java graph/*.java demo/*.java test/*.java
 ```
 
-### 2. Run Automated Tests & Sorting Benchmark
+### 2. Package as a Reusable JAR
+
+```bash
+jar cf IvanLibrary-1.0.0.jar -C bin .
+```
+
+### 3. Run Automated Tests & Sorting Benchmark
+
+Executes **198 unit test assertions** across 13 suites followed by an empirical sorting benchmark ($n = 1{,}000$):
 
 ```bash
 java -cp bin IvanLibrary.test.TestRunner
 ```
 
-### 3. Run Module Demos
+### 4. Run Module Demos
 
 ```bash
 java -cp bin IvanLibrary.demo.LinkedListDemo
@@ -144,12 +156,13 @@ java -cp bin IvanLibrary.demo.GraphDemo
 java -cp bin IvanLibrary.demo.LibraryDemo
 ```
 
+*(You can also replace `bin` with `IvanLibrary-1.0.0.jar` after packaging.)*
+
 ---
 
 ## Reports & Documentation
 
-- **[API Reference](docs/API_REFERENCE.md)**: Complete contract and method overview across all packages.
-- Module Guides: [Linked List](docs/LINKED_LIST.md) | [Stack](docs/STACK.md) | [Queue](docs/QUEUE.md) | [Sorting](docs/SORTING.md) | [Tree](docs/TREE.md) | [Graph](docs/GRAPH.md)
-
 - **[Technical Report (PDF)](./Technical_Report.pdf)**: Full technical report, ADT architecture, complexity analysis, complete API documentation, and demo outputs.
 - **[MIMSE 2026 Report (PDF)](./Attendance_Report_MIMSE_2026.pdf)**: Attendance and participation report for MIMSE 2026.
+- **[API Reference](docs/API_REFERENCE.md)**: Complete contract and method overview across all packages.
+- Module Guides: [Linked List](docs/LINKED_LIST.md) | [Stack](docs/STACK.md) | [Queue](docs/QUEUE.md) | [Sorting](docs/SORTING.md) | [Tree](docs/TREE.md) | [Graph](docs/GRAPH.md)
